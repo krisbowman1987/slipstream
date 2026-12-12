@@ -53,7 +53,7 @@
 
     <application
         android:name=".SlipstreamApplication"
-        android:label="Slipstream"
+        android:label="BowTrac CarPlay Bridge"
         android:theme="@style/SlipstreamApp"
         android:icon="@mipmap/ic_sl_launcher"
         android:roundIcon="@mipmap/ic_sl_launcher"
@@ -148,7 +148,7 @@
         <service
             android:name=".SlipstreamTile"
             android:exported="true"
-            android:label="Slipstream"
+            android:label="BowTrac CarPlay Bridge"
             android:icon="@drawable/ic_sl_notify"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
