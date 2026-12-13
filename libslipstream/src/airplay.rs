@@ -251,6 +251,7 @@ pub async fn run_video_stream(
     } = conn;
 
     // Before the screen stream, or the unit tears the session down when video arrives.
+    tracing::info!(modes = ?tx.info_cached().modes, "BowTrac audio diagnostic: accessory initial resource modes");
     let mut modes = ResourceController::from_change_modes(&tx.info_cached().modes);
     take_screen(&mut modes);
     tx.assert_modes(modes.serialize_to_state()).await?;
@@ -284,6 +285,7 @@ pub async fn run_video_stream(
 
     tx.record().await?;
     tracing::info!("RECORD sent, streaming video");
+    tracing::warn!("BowTrac audio diagnostic: screen-only session; no CarPlay media audio stream has been configured");
 
     let mut sent_keyframe = false;
     // One request per stall, or the encoder ends up all-IDR.
